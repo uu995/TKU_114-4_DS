@@ -1,0 +1,5 @@
+public class AccountTransferService {
+    static class Account {final String id;private int balance;Account(String id,int balance){this.id=id;this.balance=Math.max(0,balance);}int getBalance(){return balance;}private boolean withdraw(int amount){if(amount<=0||amount>balance)return false;balance-=amount;return true;}private void deposit(int amount){balance+=amount;}public String toString(){return id+"="+balance;}}
+    static class TransferService {static boolean transfer(Account source,Account target,int amount){if(source==null||target==null||source==target||amount<=0||source.getBalance()<amount)return false;if(!source.withdraw(amount))return false;target.deposit(amount);return true;}}
+    public static void main(String[] args){Account a=new Account("A",500),b=new Account("B",100);System.out.println(TransferService.transfer(a,b,200)+" "+a+" "+b);System.out.println("insufficient="+TransferService.transfer(a,b,999));System.out.println("same="+TransferService.transfer(a,a,10));System.out.println("null="+TransferService.transfer(a,null,10));}
+}

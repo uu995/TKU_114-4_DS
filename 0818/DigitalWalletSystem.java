@@ -1,0 +1,4 @@
+public class DigitalWalletSystem {
+    static class DigitalWallet {final String walletId,owner;private int balance,transactions;DigitalWallet(String id,String owner){walletId=id==null||id.isBlank()?"UNKNOWN":id;this.owner=owner==null||owner.isBlank()?"Unknown":owner;}boolean deposit(int amount){if(amount<=0)return false;balance+=amount;transactions++;return true;}boolean pay(int amount){if(amount<=0||amount>balance)return false;balance-=amount;transactions++;return true;}boolean refund(int amount){return deposit(amount);}public String toString(){return walletId+" "+owner+" balance="+balance+" transactions="+transactions;}}
+    public static void main(String[] args){DigitalWallet w=new DigitalWallet("W1","Amy");System.out.println(w.deposit(1000));System.out.println(w.pay(300));System.out.println(w.pay(900));System.out.println(w.pay(-1));System.out.println(w.refund(50));System.out.println(w);}
+}

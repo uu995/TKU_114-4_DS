@@ -1,0 +1,4 @@
+public class EquipmentInventory {
+    static class Equipment {private final String id,name;private int availableCount;Equipment(String id,String name,int count){this.id=id==null||id.isBlank()?"Unknown":id;this.name=name==null||name.isBlank()?"Unknown":name;availableCount=Math.max(0,count);}boolean borrowOne(){if(availableCount==0)return false;availableCount--;return true;}void returnItems(int quantity){if(quantity>0)availableCount+=quantity;}public String toString(){return id+" "+name+" available="+availableCount;}}
+    public static void main(String[] args){Equipment laptop=new Equipment("E1","Laptop",1),camera=new Equipment("","Camera",0);System.out.println(laptop.borrowOne());System.out.println(laptop.borrowOne());laptop.returnItems(2);camera.returnItems(1);System.out.println(laptop);System.out.println(camera);}
+}
